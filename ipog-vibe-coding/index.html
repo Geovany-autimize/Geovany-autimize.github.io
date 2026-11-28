@@ -98,6 +98,8 @@ pre{margin:0;padding:15px 16px;white-space:pre-wrap;word-wrap:break-word;font-fa
 .btn.next{background:var(--t1);color:var(--bg);border-color:var(--t1)}
 .donebar{display:none;padding:0 18px 15px 74px;margin-top:-8px;font-family:var(--font-mono);font-size:12px;color:#8fb0ff}
 .step.done:not(.open) .donebar{display:block}
+.demo{margin:14px 0;padding:18px 20px;border-radius:20px;background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border:1px dashed var(--glass-border)}
+.demo p{margin:10px 0 0;color:var(--t2);font-size:14.5px;line-height:1.55}
 .final{margin:22px 0 10px;padding:30px 24px;border-radius:24px;text-align:center;background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border:1px solid var(--glass-border);box-shadow:inset 0 1px 0 var(--hi)}
 .final h3{margin:0 0 8px;font-family:var(--font-display);font-size:26px;letter-spacing:-.03em;line-height:1.1}
 .final h3 em{font-family:var(--font-accent);font-weight:400;background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
@@ -123,12 +125,12 @@ footer a{color:var(--t2);text-decoration:none}
 <section class="hero">
   <span class="chip">Roteiro da aula · 28.11.2026</span>
   <h1>Vibe Coding<br><em>na prática.</em></h1>
-  <p class="lead">Da ideia a uma landing page que capta leads, dispara uma automação e entrega cada contato direto no CRM. Siga as etapas na ordem: copie o prompt, cole na ferramenta e a próxima etapa abre sozinha.</p>
-  <div class="meta"><span>MBA em Marketing</span><span>2 horas</span><span>Lovable · Make · API</span></div>
+  <p class="lead">Da ideia a uma landing page que capta leads, entrega cada contato direto no CRM e confirma por e-mail. Siga as etapas na ordem: copie o prompt, cole na ferramenta e a próxima etapa abre sozinha.</p>
+  <div class="meta"><span>MBA em Marketing</span><span>2 horas</span><span>Lovable · API · Gmail</span></div>
 </section>
 
 <div class="prog"><div class="pbox">
-  <span class="ptxt"><b id="pn">0</b> de <b id="pt">6</b></span>
+  <span class="ptxt"><b id="pn">0</b> de <b id="pt">5</b></span>
   <div class="bar"><i id="pb"></i></div>
   <button class="reset" id="reset" type="button">Recomeçar</button>
 </div></div>
@@ -137,25 +139,25 @@ footer a{color:var(--t2);text-decoration:none}
 
 <article class="step" data-id="1">
   <div class="head"><div class="num"><span>01</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-    <div class="ht"><small>Preparação</small><h2>Crie sua conta no Lovable</h2></div><span class="time">5 min</span>
+    <div class="ht"><small>Preparação</small><h2>Pegue o material e crie seu projeto no Lovable</h2></div><span class="time">5 min</span>
     <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
   <div class="donebar">Etapa concluída</div>
   <div class="body">
-    <p>O Lovable é uma plataforma de desenvolvimento com IA para criar aplicações, ferramentas internas e páginas web conversando em linguagem natural. O plano gratuito basta para a aula.</p>
+    <p>O Lovable é uma plataforma de desenvolvimento com IA para criar aplicações, ferramentas internas e páginas web conversando em linguagem natural. O plano gratuito basta para a aula. Crie sua conta pelo convite abaixo e, já logado, abra um <strong>novo projeto</strong> em branco.</p>
     <div class="actions"><a class="btn" href="https://lovable.dev/invite/KC4FYUU" target="_blank" rel="noopener">Abrir convite do Lovable&nbsp;↗</a></div>
     <div class="note warn"><b>Critério de segurança antes de criar</b><ol><li><b>Vai processar dados de clientes?</b> Se sim, evite ferramentas públicas e valide com tecnologia ou segurança da informação.</li><li><b>Onde vai rodar?</b> Local reduz exposição; servidor externo exige mais atenção.</li><li><b>Quem vai usar?</b> Uso pessoal tem risco diferente de uma ferramenta para a equipe ou para clientes.</li></ol><span class="rule">Na aula, use só dados fictícios</span></div>
-    <div class="actions"><button class="btn next" type="button" data-done>Conta criada, próxima etapa&nbsp;→</button></div>
+    <div class="actions"><button class="btn next" type="button" data-done>Conta e projeto criados, próxima etapa&nbsp;→</button></div>
   </div>
 </article>
 
 <article class="step" data-id="2">
   <div class="head"><div class="num"><span>02</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-    <div class="ht"><small>Ideia</small><h2>Lapide a ideia antes de construir</h2></div><span class="time">10 min</span>
+    <div class="ht"><small>Ideia</small><h2>Leve a ideia ao chat e melhore o prompt</h2></div><span class="time">10 min</span>
     <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
   <div class="donebar">Prompt copiado</div>
   <div class="body">
-    <p>Vibe Coding é um ciclo: <strong>descrever, gerar, revisar e refinar</strong>. O primeiro passo é transformar a ideia crua em um prompt completo. Cole este pedido na LLM que você mais gosta (ChatGPT, Claude ou Gemini), troque o que está entre colchetes e guarde a resposta para a próxima etapa.</p>
-    <div class="prompt"><div class="pt"><span>Prompt · ChatGPT, Claude ou Gemini</span><button class="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>Copiar</button></div>
+    <p>Vibe Coding é um ciclo: <strong>descrever, gerar, revisar e refinar</strong>. O primeiro passo é transformar a ideia crua em um prompt completo. Cole este pedido na LLM que você mais gosta (ChatGPT ou Claude), troque o que está entre colchetes e guarde a resposta para a próxima etapa.</p>
+    <div class="prompt"><div class="pt"><span>Prompt · ChatGPT ou Claude</span><button class="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>Copiar</button></div>
 <pre>Quero desenvolver no Lovable uma landing page para [NOME DA EMPRESA OU PRODUTO], do segmento [SEGMENTO], com foco em captar leads de [PÚBLICO-ALVO].
 
 A página deve apresentar a proposta de valor, os principais benefícios, como funciona, prova social e um formulário com nome, telefone, e-mail e empresa. O objetivo é converter visitantes em leads.
@@ -171,7 +173,7 @@ Me ajude a criar um prompt completo para que o Lovable desenvolva essa landing p
     <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
   <div class="donebar">Prompt copiado</div>
   <div class="body">
-    <p>No Lovable, crie um novo projeto e cole o prompt gerado na etapa anterior. Se preferir partir de um site de referência, use o prompt abaixo trocando a URL.</p>
+    <p>No projeto que você abriu no Lovable, cole o prompt melhorado que o chat devolveu na etapa anterior. Se preferir partir de um site de referência, use o prompt abaixo trocando a URL.</p>
     <div class="prompt"><div class="pt"><span>Prompt · Lovable</span><button class="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>Copiar</button></div>
 <pre>Crie uma landing page moderna e responsiva com base neste site: [INSERIR URL].
 
@@ -190,41 +192,18 @@ Direcione os botões principais ao formulário. Use a referência para cores, ti
   </div>
 </article>
 
+<section class="demo">
+  <span class="chip"><span class="dot"></span>Demonstração do professor</span>
+  <p>Agora o professor mostra a automação no Make, ao vivo: a landing page dispara um fluxo que processa o lead sozinho. Só acompanhe, não há prompt nesta parte.</p>
+</section>
+
 <article class="step" data-id="4">
   <div class="head"><div class="num"><span>04</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-    <div class="ht"><small>Automação</small><h2>Conecte o formulário a uma automação</h2></div><span class="time">20 min</span>
+    <div class="ht"><small>API · CRM · em conjunto com a turma</small><h2>Leve os leads para o Autimize Chat</h2></div><span class="time">15 min</span>
     <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
   <div class="donebar">Prompt copiado</div>
   <div class="body">
-    <p>Automação é o processo trabalhando por você: um <strong>gatilho</strong> (o lead enviou o formulário), uma <strong>execução automática</strong> (o fluxo processa os dados) e um <strong>resultado conferido</strong> (e-mail, planilha, aviso ao time).</p>
-    <ol>
-      <li>No Make, crie um cenário com o módulo <strong>Webhooks › Custom webhook</strong> e copie a URL gerada.</li>
-      <li>Cole o prompt abaixo no Lovable com a sua URL.</li>
-      <li>Envie um teste pela landing page e veja os dados chegarem no Make.</li>
-      <li>Complete o fluxo: o Gemini resume o lead e o Gmail envia o aviso.</li>
-    </ol>
-    <div class="prompt"><div class="pt"><span>Prompt · Lovable</span><button class="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>Copiar</button></div>
-<pre>Quando o visitante enviar o formulário da landing page, envie os dados (nome, telefone, e-mail, empresa e data/hora do envio) via POST, em formato JSON, para este webhook:
-
-[COLE AQUI A URL DO WEBHOOK DO MAKE]
-
-Requisitos:
-- Validar os campos antes de enviar (todos obrigatórios, e-mail e telefone em formato válido).
-- Mostrar loading durante o envio e impedir cliques duplicados.
-- Exibir mensagem de sucesso só quando o webhook responder com sucesso.
-- Em caso de erro, mostrar uma mensagem amigável e manter os dados preenchidos.
-- Limpar o formulário somente após o envio com sucesso.
-- Não criar banco de dados nem tabela de leads.</pre></div>
-  </div>
-</article>
-
-<article class="step" data-id="5">
-  <div class="head"><div class="num"><span>05</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-    <div class="ht"><small>API · CRM</small><h2>Leve os leads para o Autimize Chat</h2></div><span class="time">15 min</span>
-    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
-  <div class="donebar">Prompt copiado</div>
-  <div class="body">
-    <p>API é a ponte entre sistemas. Pense num garçom: o cliente (sua landing page) faz o pedido, a API leva até a cozinha (o servidor) e volta com a resposta. Aqui, cada lead da LP vira <strong>empresa, pessoa e negociação</strong> no CRM do Autimize Chat.</p>
+    <p>API é a ponte entre sistemas. Pense num garçom: o cliente (sua landing page) faz o pedido, a API leva até a cozinha (o servidor) e volta com a resposta. Aqui, cada lead da LP vira <strong>empresa, pessoa e negociação</strong> no CRM do Autimize Chat. Vamos fazer esta etapa juntos.</p>
     <div class="note warn">Você vai precisar da API key do Autimize Chat. O Lovable pede a chave pelo recurso seguro de <b>Secrets</b>: nunca cole a chave direto no chat do Lovable.</div>
     <div class="actions"><a class="btn" href="https://chat.autimize.com.br/docs" target="_blank" rel="noopener">Documentação da API&nbsp;↗</a></div>
     <div class="prompt"><div class="pt"><span>Prompt · Lovable</span><button class="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>Copiar</button></div>
@@ -278,13 +257,13 @@ Requisitos adicionais:
   </div>
 </article>
 
-<article class="step" data-id="6">
-  <div class="head"><div class="num"><span>06</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-    <div class="ht"><small>Bônus · Conector</small><h2>Confirme o contato por e-mail</h2></div><span class="time">10 min</span>
+<article class="step" data-id="5">
+  <div class="head"><div class="num"><span>05</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <div class="ht"><small>E-mail · Conector Gmail</small><h2>Confirme o contato por e-mail</h2></div><span class="time">10 min</span>
     <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
   <div class="donebar">Prompt copiado</div>
   <div class="body">
-    <p>Se sobrar tempo: o Lovable tem conectores nativos. Conecte o Gmail ao projeto (Configurações › Conectores) e peça para o próprio sistema responder o lead na hora.</p>
+    <p>O Lovable tem conectores nativos. Conecte o Gmail ao projeto (Configurações › Conectores) e peça para o próprio sistema responder o lead na hora.</p>
     <div class="prompt"><div class="pt"><span>Prompt · Lovable</span><button class="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>Copiar</button></div>
 <pre>Quando o lead preencher o formulário, use o conector nativo do Lovable com o Gmail. Envie um e-mail confirmando o recebimento e informe que o time comercial entrará em contato o mais breve possível.</pre></div>
   </div>
@@ -294,7 +273,7 @@ Requisitos adicionais:
 
 <section class="final">
   <h3>Da ideia à solução <em>funcionando.</em></h3>
-  <p>Uma landing page que capta, automatiza e registra cada lead no CRM.</p>
+  <p>Uma landing page que capta, registra cada lead no CRM e responde por e-mail.</p>
 </section>
 
 <footer>Geovany Correia · Fundador da Autimize<br><a href="https://www.instagram.com/eugeovanycorreia/" target="_blank" rel="noopener">@eugeovanycorreia</a> · <a href="https://autimize.com.br" target="_blank" rel="noopener">autimize.com.br</a></footer>
@@ -303,7 +282,7 @@ Requisitos adicionais:
 
 <script>
 (function(){
-  var KEY='gc-ipog-vibe-2811';
+  var KEY='gc-ipog-vibe-2811-v3';
   var steps=[].slice.call(document.querySelectorAll('.step'));
   var st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
