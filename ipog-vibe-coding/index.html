@@ -30,7 +30,7 @@ h1 em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;let
 .ptxt{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}
 .reset{font:inherit;font-size:12px;color:var(--muted);background:none;border:1px solid var(--line);border-radius:10px;padding:7px 10px;cursor:pointer}
 main{max-width:860px;margin:22px auto 40px;padding:0 20px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:20px;margin-bottom:14px;overflow:hidden;transition:border-color .25s,box-shadow .25s}
+.step{scroll-margin-top:96px;background:var(--card);border:1px solid var(--line);border-radius:20px;margin-bottom:14px;overflow:hidden;transition:border-color .25s,box-shadow .25s}
 .step.open{border-color:#c9d8ff;box-shadow:0 14px 34px rgba(47,107,255,.10)}
 .step.done{background:#fbfdfc}
 .head{display:flex;align-items:center;gap:14px;padding:18px 20px;cursor:pointer;user-select:none}
@@ -50,7 +50,7 @@ main{max-width:860px;margin:22px auto 40px;padding:0 20px}
 .body p,.body li{color:#3c4659;font-size:15.5px;line-height:1.6}
 .body ul,.body ol{padding-left:20px;margin:8px 0 14px}
 .tip{background:#f3f7ff;border:1px solid #dbe6ff;border-radius:14px;padding:12px 14px;font-size:14.5px;color:#2a3a63;margin:12px 0}
-.warn{background:#fff8eb;border-color:#fbe3b4;color:#6b4a10}
+.warn{background:#fff8eb;border-color:#fbe3b4;color:#6b4a10;line-height:1.6;padding:14px 16px}
 .prompt{margin:14px 0 6px;border-radius:16px;background:#0b1433;color:#e7edff;overflow:hidden;border:1px solid #1c2b5e}
 .pt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px 10px 16px;background:#101c45;border-bottom:1px solid #1c2b5e}
 .pt span{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8fb0ff}
@@ -79,7 +79,7 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
   <p class="kicker">Roteiro interativo da aula</p>
   <h1>Vibe Coding <em>na prática</em></h1>
   <p class="lead">Da ideia à landing page funcionando, conectada a automação, CRM e IA. Siga as etapas na ordem: copie o prompt, cole na ferramenta e avance. Seu progresso fica salvo neste aparelho.</p>
-  <div class="meta"><span>⏱ 2 horas</span><span>🧩 7 etapas</span><span>🛠 Lovable · Make · Autimize Chat · Gemini</span></div>
+  <div class="meta"><span>2 horas</span><span>7 etapas</span><span>Lovable · Make · Autimize Chat · Gemini</span></div>
 </div></header>
 
 <div class="progress"><div class="pbox">
@@ -214,7 +214,7 @@ Requisitos adicionais:
 </section>
 
 <section class="step" data-id="6">
-  <div class="head"><div class="num"><span>06</span></div><div class="ht"><small>Conector</small><h2>Confirme o contato por e-mail (Gmail)</h2></div><div class="time">15 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
+  <div class="head"><div class="num"><span>06</span></div><div class="ht"><small>Conector</small><h2>Confirme o contato por <span style="white-space:nowrap">e-mail</span> (Gmail)</h2></div><div class="time">15 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
   <div class="donebar">✓ Prompt copiado</div>
   <div class="body">
     <p>O Lovable tem conectores nativos. Conecte o Gmail ao projeto (Configurações › Conectores) e peça para o próprio sistema responder o lead na hora.</p>
