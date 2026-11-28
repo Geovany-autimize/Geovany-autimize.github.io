@@ -1,125 +1,177 @@
-<!doctype html>
-<html lang="pt-BR">
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06080b">
 <title>Vibe Coding na prática · Roteiro da aula · Geovany Correia</title>
-<meta name="description" content="Roteiro interativo da aula de Vibe Coding com Lovable: prompts prontos para copiar, etapa por etapa.">
+<meta name="description" content="Roteiro da aula de Vibe Coding do MBA em Marketing do IPOG: passo a passo e prompts prontos para copiar.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#070f2b;--navy2:#0d1a45;--blue:#2f6bff;--blue2:#5b8cff;--cyan:#38c6ff;--ink:#0f172a;--muted:#5b6478;--line:#e3e8f2;--bg:#f4f7fc;--card:#fff;--ok:#16a34a;--okbg:#ecfdf3}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
-.hero{background:radial-gradient(1200px 500px at 85% -10%,rgba(56,198,255,.35),transparent 60%),radial-gradient(900px 500px at 0% 120%,rgba(47,107,255,.35),transparent 60%),linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:34px 20px 90px}
-.wrap{max-width:860px;margin:0 auto}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:34px}
-.mono{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;letter-spacing:.02em}
-.mono b{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--cyan));font-size:14px}
-.pill{font-size:12px;font-weight:600;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
-.kicker{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin:0 0 12px}
-h1{font-size:clamp(38px,7vw,64px);line-height:1;letter-spacing:-.04em;margin:0 0 14px;font-weight:800}
-h1 em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;letter-spacing:-.01em;color:#cfe0ff}
-.lead{font-size:18px;line-height:1.5;color:#c9d3ea;max-width:620px;margin:0}
-.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.meta span{font-size:13px;color:#dfe7fb;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);padding:8px 12px;border-radius:12px}
-.progress{max-width:860px;margin:-58px auto 0;padding:0 20px;position:sticky;top:10px;z-index:5}
-.pbox{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 18px;box-shadow:0 18px 40px rgba(7,15,43,.12);display:flex;align-items:center;gap:16px}
-.pbar{flex:1;height:10px;border-radius:99px;background:#e9eef8;overflow:hidden}
-.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:99px;transition:width .45s ease}
-.ptxt{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}
-.reset{font:inherit;font-size:12px;color:var(--muted);background:none;border:1px solid var(--line);border-radius:10px;padding:7px 10px;cursor:pointer}
-main{max-width:860px;margin:22px auto 40px;padding:0 20px}
-.step{scroll-margin-top:96px;background:var(--card);border:1px solid var(--line);border-radius:20px;margin-bottom:14px;overflow:hidden;transition:border-color .25s,box-shadow .25s}
-.step.open{border-color:#c9d8ff;box-shadow:0 14px 34px rgba(47,107,255,.10)}
-.step.done{background:#fbfdfc}
-.head{display:flex;align-items:center;gap:14px;padding:18px 20px;cursor:pointer;user-select:none}
-.num{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:15px;background:#eef3ff;color:var(--blue);transition:.25s}
-.step.done .num{background:var(--ok);color:#fff}
+:root{
+  --bg:#06080b;--bg-deep:#030506;
+  --t1:#f0f2f6;--t2:rgba(240,242,246,.62);--t3:rgba(240,242,246,.36);
+  --b1:rgba(255,255,255,.07);--b2:rgba(255,255,255,.14);
+  --s1:rgba(255,255,255,.04);--s2:rgba(255,255,255,.07);
+  --glass:rgba(14,19,24,.55);--glass-strong:rgba(18,23,30,.82);--glass-border:rgba(255,255,255,.14);--hi:rgba(255,255,255,.16);
+  --accent:#0045d6;--accent-soft:rgba(0,69,214,.14);
+  --grad-a:#0952e7;--grad-b:#006fd6;--grad-c:#2583c5;
+  --grad-brand:linear-gradient(120deg,#0952e7,#006fd6 45%,#2583c5);
+  --ok:#3b74f0;--warn:#F0B429;--warn-bg:rgba(240,180,41,.10);
+  --glow-cta:0 14px 38px rgba(0,69,214,.28);
+  --font-display:'Space Grotesk',system-ui,sans-serif;--font-sans:'Geist',system-ui,-apple-system,sans-serif;
+  --font-mono:'Geist Mono',ui-monospace,'SF Mono',Menlo,monospace;--font-accent:'Instrument Serif',Georgia,serif;
+  --blur:blur(16px) saturate(160%);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--t1);font-family:var(--font-sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+.amb{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.amb i{position:absolute;border-radius:50%}
+.amb i:nth-child(1){top:-200px;left:-180px;width:560px;height:560px;filter:blur(120px);opacity:.5;background:radial-gradient(circle at 40% 40%,var(--grad-a),transparent 65%);animation:d1 24s ease-in-out infinite}
+.amb i:nth-child(2){top:28%;right:-260px;width:620px;height:620px;filter:blur(140px);opacity:.34;background:radial-gradient(circle at 60% 40%,var(--grad-c),transparent 65%);animation:d2 28s ease-in-out infinite}
+.amb i:nth-child(3){bottom:-260px;left:20%;width:560px;height:560px;filter:blur(140px);opacity:.26;background:radial-gradient(circle,var(--grad-b),transparent 65%)}
+@keyframes d1{50%{transform:translate(60px,40px)}}@keyframes d2{50%{transform:translate(-50px,30px)}}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 18px}
+header{padding:28px 0 8px}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.who{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:600;font-size:15px;letter-spacing:-.01em}
+.mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--grad-brand);font-family:var(--font-display);font-weight:700;font-size:13px;box-shadow:var(--glow-cta)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border:1px solid var(--glass-border);box-shadow:inset 0 1px 0 var(--hi);font-family:var(--font-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--t2)}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:var(--grad-a);box-shadow:0 0 10px var(--grad-a)}
+.hero{padding:44px 0 26px}
+h1{font-family:var(--font-display);font-weight:700;font-size:clamp(2.6rem,11vw,4.4rem);letter-spacing:-.045em;line-height:.98;margin:18px 0 18px}
+h1 em{font-family:var(--font-accent);font-style:italic;font-weight:400;letter-spacing:-.01em;padding-right:.1em;background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.lead{color:var(--t2);font-size:17px;max-width:560px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.meta span{font-family:var(--font-mono);font-size:12px;color:var(--t2);padding:7px 11px;border-radius:10px;background:var(--s1);border:1px solid var(--b1)}
+.prog{position:sticky;top:10px;z-index:20;margin:8px 0 18px}
+.pbox{display:flex;align-items:center;gap:14px;padding:12px 14px 12px 16px;border-radius:18px;background:var(--glass-strong);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border:1px solid var(--glass-border);box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 var(--hi)}
+.ptxt{font-family:var(--font-mono);font-size:12px;color:var(--t2);white-space:nowrap}
+.ptxt b{color:var(--t1);font-weight:500}
+.bar{flex:1;height:6px;border-radius:99px;background:var(--s2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--grad-brand);box-shadow:0 0 14px rgba(9,82,231,.7);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.reset{font:500 12px var(--font-mono);color:var(--t3);background:none;border:1px solid var(--b1);border-radius:9px;padding:6px 9px;cursor:pointer}
+.reset:hover{color:var(--t1);border-color:var(--b2)}
+.step{position:relative;margin-bottom:12px;border-radius:22px;background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border:1px solid var(--glass-border);box-shadow:inset 0 1px 0 var(--hi);overflow:hidden;transition:border-color .3s,box-shadow .3s,opacity .3s;scroll-margin-top:90px}
+.step.open{border-color:rgba(37,131,197,.45);box-shadow:0 22px 60px -20px rgba(9,82,231,.45),inset 0 1px 0 var(--hi)}
+.step.done:not(.open){opacity:.72}
+.head{display:flex;align-items:center;gap:14px;padding:17px 18px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.num{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-family:var(--font-mono);font-size:14px;color:var(--t1);background:var(--s2);border:1px solid var(--b2);transition:.3s}
+.step.open .num{background:var(--grad-brand);border-color:transparent;box-shadow:var(--glow-cta)}
+.step.done .num{background:var(--accent-soft);border-color:rgba(59,116,240,.45);color:#8fb0ff}
 .step.done .num span{display:none}
-.step.done .num:after{content:"✓";font-size:18px}
+.step.done .num svg{display:block}
+.num svg{display:none;width:18px;height:18px}
 .ht{flex:1;min-width:0}
-.ht small{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:3px}
-.step.done .ht small{color:var(--ok)}
-.ht h2{margin:0;font-size:18px;letter-spacing:-.02em;line-height:1.25}
-.time{flex:none;font-size:12px;color:var(--muted);font-weight:600}
-.chev{flex:none;width:22px;height:22px;transition:transform .25s;color:#9aa6bd}
+.ht small{display:block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);margin-bottom:3px}
+.step.done .ht small{color:#8fb0ff}
+.ht h2{margin:0;font-family:var(--font-display);font-weight:600;font-size:17.5px;letter-spacing:-.02em;line-height:1.25}
+.time{flex:none;font-family:var(--font-mono);font-size:11.5px;color:var(--t3)}
+.chev{flex:none;width:18px;height:18px;color:var(--t3);transition:transform .3s}
 .step.open .chev{transform:rotate(180deg)}
-.body{display:none;padding:0 20px 22px 74px}
-.step.open .body{display:block}
-.body p,.body li{color:#3c4659;font-size:15.5px;line-height:1.6}
-.body ul,.body ol{padding-left:20px;margin:8px 0 14px}
-.tip{background:#f3f7ff;border:1px solid #dbe6ff;border-radius:14px;padding:12px 14px;font-size:14.5px;color:#2a3a63;margin:12px 0}
-.warn{background:#fff8eb;border-color:#fbe3b4;color:#6b4a10;line-height:1.6;padding:14px 16px}
-.prompt{margin:14px 0 6px;border-radius:16px;background:#0b1433;color:#e7edff;overflow:hidden;border:1px solid #1c2b5e}
-.pt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px 10px 16px;background:#101c45;border-bottom:1px solid #1c2b5e}
-.pt span{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8fb0ff}
-.copy{font:inherit;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--blue),#2453d6);border:0;border-radius:10px;padding:9px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
-.copy.ok{background:var(--ok)}
-pre{margin:0;padding:16px;white-space:pre-wrap;word-wrap:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.6;max-height:360px;overflow:auto}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.btn{font:inherit;font-size:14px;font-weight:700;border-radius:12px;padding:11px 16px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
-.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
-.btn.link{color:var(--blue);border-color:#cfdcff;background:#f6f9ff}
-.donebar{display:none;align-items:center;gap:8px;color:var(--ok);font-weight:700;font-size:14px;padding:0 20px 16px 74px;margin-top:-6px}
-.step.done:not(.open) .donebar{display:flex}
-.final{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border-radius:22px;padding:28px;margin-top:22px;text-align:center}
-.final h3{margin:0 0 8px;font-size:24px;letter-spacing:-.02em}
-.final p{margin:0;color:#c9d3ea}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 20px 40px;line-height:1.7}
-footer a{color:var(--blue);text-decoration:none;font-weight:600}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;transition:.25s;z-index:20;pointer-events:none}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-@media(max-width:640px){.body,.donebar{padding-left:20px}.time{display:none}.head{padding:16px}.top{margin-bottom:26px}}
+.body{display:none;padding:0 18px 20px}
+.step.open .body{display:block;animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(-4px)}}
+.body p,.body li{color:var(--t2);font-size:15.5px}
+.body p{margin:0 0 12px}
+.body strong{color:var(--t1);font-weight:600}
+.body ol,.body ul{margin:4px 0 14px;padding-left:20px}
+.body li{margin-bottom:6px}
+.note{border-radius:14px;padding:12px 14px;margin:12px 0;font-size:14.5px;color:var(--t2);background:var(--s1);border:1px solid var(--b1)}
+.note b{color:var(--t1);font-weight:600}
+.note.warn{background:var(--warn-bg);border-color:rgba(240,180,41,.28);color:rgba(255,236,190,.86)}
+.prompt{margin:14px 0 4px;border-radius:16px;overflow:hidden;background:rgba(3,5,6,.72);border:1px solid var(--b2)}
+.pt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 9px 9px 14px;border-bottom:1px solid var(--b1)}
+.pt span{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--t3)}
+.copy{font:600 13.5px var(--font-sans);color:#fff;background:var(--grad-brand);border:0;border-radius:11px;padding:10px 15px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;box-shadow:var(--glow-cta);transition:transform .15s}
+.copy:active{transform:scale(.97)}
+.copy.ok{background:rgba(59,116,240,.22);box-shadow:none;color:#bcd0ff}
+.copy svg{width:15px;height:15px}
+pre{margin:0;padding:15px 16px;white-space:pre-wrap;word-wrap:break-word;font-family:var(--font-mono);font-size:13px;line-height:1.65;color:#d6deeb;max-height:340px;overflow:auto}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{font:600 14px var(--font-sans);color:var(--t1);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:11px 15px;border-radius:12px;background:var(--s2);border:1px solid var(--b2)}
+.btn:hover{border-color:rgba(255,255,255,.28)}
+.btn.next{background:var(--t1);color:var(--bg);border-color:var(--t1)}
+.donebar{display:none;padding:0 18px 15px 74px;margin-top:-8px;font-family:var(--font-mono);font-size:12px;color:#8fb0ff}
+.step.done:not(.open) .donebar{display:block}
+.final{margin:22px 0 10px;padding:30px 24px;border-radius:24px;text-align:center;background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border:1px solid var(--glass-border);box-shadow:inset 0 1px 0 var(--hi)}
+.final h3{margin:0 0 8px;font-family:var(--font-display);font-size:26px;letter-spacing:-.03em;line-height:1.1}
+.final h3 em{font-family:var(--font-accent);font-weight:400;background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.final p{margin:0;color:var(--t2)}
+footer{padding:22px 0 40px;text-align:center;font-family:var(--font-mono);font-size:12px;color:var(--t3)}
+footer a{color:var(--t2);text-decoration:none}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;z-index:50;padding:11px 17px;border-radius:999px;background:var(--glass-strong);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border:1px solid var(--glass-border);font:500 13.5px var(--font-sans);transition:.35s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(min-width:640px){.head{padding:19px 22px}.body{padding:0 22px 22px 78px}.donebar{padding-left:78px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap">
-  <div class="top"><div class="mono"><b>GC</b>Geovany Correia</div><span class="pill">MBA em Marketing · IPOG</span></div>
-  <p class="kicker">Roteiro interativo da aula</p>
-  <h1>Vibe Coding <em>na prática</em></h1>
-  <p class="lead">Da ideia à landing page funcionando, conectada a automação, CRM e IA. Siga as etapas na ordem: copie o prompt, cole na ferramenta e avance. Seu progresso fica salvo neste aparelho.</p>
-  <div class="meta"><span>2 horas</span><span>7 etapas</span><span>Lovable · Make · Autimize Chat · Gemini</span></div>
-</div></header>
+<div class="amb" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="wrap">
+<header>
+  <div class="brand">
+    <div class="who"><span class="mark">GC</span>Geovany Correia</div>
+    <span class="chip"><span class="dot"></span>IPOG · MBA</span>
+  </div>
+</header>
 
-<div class="progress"><div class="pbox">
-  <div class="ptxt" id="ptxt">0 de 7 etapas</div><div class="pbar"><i id="pfill"></i></div>
-  <button class="reset" id="reset" title="Recomeçar do zero">Recomeçar</button>
+<section class="hero">
+  <span class="chip">Roteiro da aula · 28.11.2026</span>
+  <h1>Vibe Coding<br><em>na prática.</em></h1>
+  <p class="lead">Da ideia a uma landing page que capta leads, dispara uma automação e entrega cada contato direto no CRM. Siga as etapas na ordem: copie o prompt, cole na ferramenta e a próxima etapa abre sozinha.</p>
+  <div class="meta"><span>MBA em Marketing</span><span>2 horas</span><span>Lovable · Make · API</span></div>
+</section>
+
+<div class="prog"><div class="pbox">
+  <span class="ptxt"><b id="pn">0</b> de <b id="pt">6</b></span>
+  <div class="bar"><i id="pb"></i></div>
+  <button class="reset" id="reset" type="button">Recomeçar</button>
 </div></div>
 
 <main id="steps">
 
-<section class="step" data-id="1">
-  <div class="head"><div class="num"><span>01</span></div><div class="ht"><small>Preparação</small><h2>Crie sua conta no Lovable</h2></div><div class="time">5 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
-  <div class="donebar">✓ Etapa concluída</div>
+<article class="step" data-id="1">
+  <div class="head"><div class="num"><span>01</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <div class="ht"><small>Preparação</small><h2>Crie sua conta no Lovable</h2></div><span class="time">5 min</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+  <div class="donebar">Etapa concluída</div>
   <div class="body">
-    <p>O Lovable é uma plataforma de desenvolvimento com IA: você descreve o que precisa em linguagem natural e ele cria a aplicação. Tem plano gratuito para começar.</p>
-    <div class="actions"><a class="btn link" href="https://lovable.dev/invite/KC4FYUU" target="_blank" rel="noopener">Abrir convite do Lovable ↗</a></div>
-    <div class="tip warn"><b>Antes de criar, 3 perguntas de segurança:</b><br>1. Vai processar dados de clientes? Se sim, evite ferramentas públicas e valide com TI.<br>2. Onde vai rodar? Local reduz exposição; servidor externo exige mais atenção.<br>3. Quem vai usar? Uso pessoal tem risco diferente de ferramenta para equipe ou clientes.<br><b>Na aula, use só dados fictícios.</b></div>
-    <div class="actions"><button class="btn primary" data-done>Conta criada, próxima etapa →</button></div>
+    <p>O Lovable é uma plataforma de desenvolvimento com IA para criar aplicações, ferramentas internas e páginas web conversando em linguagem natural. O plano gratuito basta para a aula.</p>
+    <div class="actions"><a class="btn" href="https://lovable.dev/invite/KC4FYUU" target="_blank" rel="noopener">Abrir convite do Lovable ↗</a></div>
+    <div class="note warn"><b>Critério de segurança antes de criar.</b><br>1. Vai processar dados de clientes? Se sim, evite ferramentas públicas e valide com tecnologia ou segurança da informação.<br>2. Onde vai rodar? Local reduz exposição; servidor externo exige mais atenção.<br>3. Quem vai usar? Uso pessoal tem risco diferente de uma ferramenta para a equipe ou para clientes.<br>Na aula, use só dados fictícios.</div>
+    <div class="actions"><button class="btn next" type="button" data-done>Conta criada, próxima etapa →</button></div>
   </div>
-</section>
+</article>
 
-<section class="step" data-id="2">
-  <div class="head"><div class="num"><span>02</span></div><div class="ht"><small>Vibe Coding</small><h2>Lapide a ideia antes de construir</h2></div><div class="time">10 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
-  <div class="donebar">✓ Prompt copiado</div>
+<article class="step" data-id="2">
+  <div class="head"><div class="num"><span>02</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <div class="ht"><small>Ideia</small><h2>Lapide a ideia antes de construir</h2></div><span class="time">10 min</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+  <div class="donebar">Prompt copiado</div>
   <div class="body">
-    <p>Vibe Coding é <b>descrever, gerar, testar e ajustar</b> até funcionar como esperado. O primeiro passo é transformar a ideia "crua" em um prompt completo. Cole este pedido no ChatGPT, Claude ou Gemini, troque o que está entre colchetes e use a resposta na próxima etapa.</p>
-    <div class="prompt"><div class="pt"><span>Prompt para o ChatGPT / Claude / Gemini</span><button class="copy">Copiar</button></div><pre>Quero desenvolver no Lovable uma landing page para [NOME DA EMPRESA OU PRODUTO], do segmento [SEGMENTO], com foco em captar leads de [PÚBLICO-ALVO].
+    <p>Vibe Coding é um ciclo: <strong>descrever, gerar, revisar e refinar</strong>. O primeiro passo é transformar a ideia crua em um prompt completo. Cole este pedido na LLM que você mais gosta (ChatGPT, Claude ou Gemini), troque o que está entre colchetes e guarde a resposta para a próxima etapa.</p>
+    <div class="prompt"><div class="pt"><span>Prompt · ChatGPT, Claude ou Gemini</span><button class="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>Copiar</button></div>
+<pre>Quero desenvolver no Lovable uma landing page para [NOME DA EMPRESA OU PRODUTO], do segmento [SEGMENTO], com foco em captar leads de [PÚBLICO-ALVO].
 
 A página deve apresentar a proposta de valor, os principais benefícios, como funciona, prova social e um formulário com nome, telefone, e-mail e empresa. O objetivo é converter visitantes em leads.
 
 Me ajude a criar um prompt completo para que o Lovable desenvolva essa landing page. Considere boas práticas de copy para conversão, UX, UI, responsividade (mobile first) e acessibilidade. Ainda não quero banco de dados nem integrações: o formulário será apenas visual por enquanto.</pre></div>
-    <div class="tip">Dica de marketing: quanto mais contexto (público, dor, oferta, tom de voz), melhor a página que sai na primeira versão.</div>
+    <div class="note">Quanto mais contexto (público, dor, oferta, tom de voz), melhor a primeira versão da página.</div>
   </div>
-</section>
+</article>
 
-<section class="step" data-id="3">
-  <div class="head"><div class="num"><span>03</span></div><div class="ht"><small>Mão na massa · Lovable</small><h2>Crie sua primeira landing page</h2></div><div class="time">20 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
-  <div class="donebar">✓ Prompt copiado</div>
+<article class="step" data-id="3">
+  <div class="head"><div class="num"><span>03</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <div class="ht"><small>Mão na massa · Lovable</small><h2>Crie sua primeira landing page</h2></div><span class="time">15 min</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+  <div class="donebar">Prompt copiado</div>
   <div class="body">
     <p>No Lovable, crie um novo projeto e cole o prompt gerado na etapa anterior. Se preferir partir de um site de referência, use o prompt abaixo trocando a URL.</p>
-    <div class="prompt"><div class="pt"><span>Prompt para o Lovable</span><button class="copy">Copiar</button></div><pre>Crie uma landing page moderna e responsiva com base neste site: [INSERIR URL].
+    <div class="prompt"><div class="pt"><span>Prompt · Lovable</span><button class="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>Copiar</button></div>
+<pre>Crie uma landing page moderna e responsiva com base neste site: [INSERIR URL].
 
 Objetivo: converter visitantes em leads.
 
@@ -132,17 +184,25 @@ Inclua:
 
 O formulário será apenas visual. Não crie banco de dados ou backend.
 Direcione os botões principais ao formulário. Use a referência para cores, tipografia e estrutura, sem copiar o conteúdo.</pre></div>
-    <div class="tip">Primeira versão pronta? Teste no celular e peça ajustes em linguagem natural: "deixe o título mais direto", "troque a cor do botão para verde", "adicione uma seção de perguntas frequentes".</div>
+    <div class="note">Primeira versão pronta? Teste no celular e peça ajustes em linguagem natural: "deixe o título mais direto", "troque a cor do botão", "adicione perguntas frequentes".</div>
   </div>
-</section>
+</article>
 
-<section class="step" data-id="4">
-  <div class="head"><div class="num"><span>04</span></div><div class="ht"><small>Automação</small><h2>Conecte o formulário a uma automação</h2></div><div class="time">20 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
-  <div class="donebar">✓ Prompt copiado</div>
+<article class="step" data-id="4">
+  <div class="head"><div class="num"><span>04</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <div class="ht"><small>Automação</small><h2>Conecte o formulário a uma automação</h2></div><span class="time">20 min</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+  <div class="donebar">Prompt copiado</div>
   <div class="body">
-    <p>Automação é o processo trabalhando por você: um <b>gatilho</b> (o lead enviou o formulário), uma <b>execução automática</b> (o fluxo processa os dados) e um <b>resultado conferido</b> (e-mail, planilha, aviso ao time).</p>
-    <ol><li>No Make, crie um cenário com o módulo <b>Webhooks › Custom webhook</b> e copie a URL gerada.</li><li>Cole o prompt abaixo no Lovable com a sua URL.</li><li>Envie um teste pela landing page e veja os dados chegarem no Make.</li><li>Complete o fluxo: Gemini resume o lead e o Gmail envia o aviso.</li></ol>
-    <div class="prompt"><div class="pt"><span>Prompt para o Lovable</span><button class="copy">Copiar</button></div><pre>Quando o visitante enviar o formulário da landing page, envie os dados (nome, telefone, e-mail, empresa e data/hora do envio) via POST, em formato JSON, para este webhook:
+    <p>Automação é o processo trabalhando por você: um <strong>gatilho</strong> (o lead enviou o formulário), uma <strong>execução automática</strong> (o fluxo processa os dados) e um <strong>resultado conferido</strong> (e-mail, planilha, aviso ao time).</p>
+    <ol>
+      <li>No Make, crie um cenário com o módulo <strong>Webhooks › Custom webhook</strong> e copie a URL gerada.</li>
+      <li>Cole o prompt abaixo no Lovable com a sua URL.</li>
+      <li>Envie um teste pela landing page e veja os dados chegarem no Make.</li>
+      <li>Complete o fluxo: o Gemini resume o lead e o Gmail envia o aviso.</li>
+    </ol>
+    <div class="prompt"><div class="pt"><span>Prompt · Lovable</span><button class="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>Copiar</button></div>
+<pre>Quando o visitante enviar o formulário da landing page, envie os dados (nome, telefone, e-mail, empresa e data/hora do envio) via POST, em formato JSON, para este webhook:
 
 [COLE AQUI A URL DO WEBHOOK DO MAKE]
 
@@ -154,16 +214,19 @@ Requisitos:
 - Limpar o formulário somente após o envio com sucesso.
 - Não criar banco de dados nem tabela de leads.</pre></div>
   </div>
-</section>
+</article>
 
-<section class="step" data-id="5">
-  <div class="head"><div class="num"><span>05</span></div><div class="ht"><small>API · CRM</small><h2>Leve os leads para o Autimize Chat</h2></div><div class="time">25 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
-  <div class="donebar">✓ Prompt copiado</div>
+<article class="step" data-id="5">
+  <div class="head"><div class="num"><span>05</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <div class="ht"><small>API · CRM</small><h2>Leve os leads para o Autimize Chat</h2></div><span class="time">15 min</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+  <div class="donebar">Prompt copiado</div>
   <div class="body">
-    <p>API é a ponte entre sistemas. Pense num garçom: o cliente (sua landing page) faz o pedido, a API leva até a cozinha (o servidor) e volta com a resposta. Aqui, cada lead da LP vira empresa, pessoa e negociação no CRM do Autimize Chat.</p>
-    <div class="tip">Você vai precisar da API key do Autimize Chat. O Lovable vai pedir a chave pelo recurso seguro de <b>Secrets</b>: nunca cole a chave direto no chat do Lovable.</div>
-    <div class="actions"><a class="btn link" href="https://chat.autimize.com.br/docs" target="_blank" rel="noopener">Documentação da API ↗</a></div>
-    <div class="prompt"><div class="pt"><span>Prompt para o Lovable</span><button class="copy">Copiar</button></div><pre>Atualize a landing page para integrar o formulário ao CRM2 do Autimize Chat.
+    <p>API é a ponte entre sistemas. Pense num garçom: o cliente (sua landing page) faz o pedido, a API leva até a cozinha (o servidor) e volta com a resposta. Aqui, cada lead da LP vira <strong>empresa, pessoa e negociação</strong> no CRM do Autimize Chat.</p>
+    <div class="note warn">Você vai precisar da API key do Autimize Chat. O Lovable pede a chave pelo recurso seguro de <b>Secrets</b>: nunca cole a chave direto no chat do Lovable.</div>
+    <div class="actions"><a class="btn" href="https://chat.autimize.com.br/docs" target="_blank" rel="noopener">Documentação da API ↗</a></div>
+    <div class="prompt"><div class="pt"><span>Prompt · Lovable</span><button class="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>Copiar</button></div>
+<pre>Atualize a landing page para integrar o formulário ao CRM2 do Autimize Chat.
 
 Documentação da API:
 https://chat.autimize.com.br/docs
@@ -209,73 +272,73 @@ Requisitos adicionais:
 - Não criar tabela de leads.
 - Não registrar a API key ou dados sensíveis nos logs.
 - Limpar o formulário somente após a conclusão com sucesso.</pre></div>
-    <div class="tip">Teste: envie um lead fictício e confira se a negociação apareceu no CRM com a pessoa e a empresa vinculadas.</div>
+    <div class="note">Teste: envie um lead fictício e confira se a negociação apareceu no CRM com a pessoa e a empresa vinculadas.</div>
   </div>
-</section>
+</article>
 
-<section class="step" data-id="6">
-  <div class="head"><div class="num"><span>06</span></div><div class="ht"><small>Conector</small><h2>Confirme o contato por <span style="white-space:nowrap">e-mail</span> (Gmail)</h2></div><div class="time">15 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
-  <div class="donebar">✓ Prompt copiado</div>
+<article class="step" data-id="6">
+  <div class="head"><div class="num"><span>06</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <div class="ht"><small>Bônus · Conector</small><h2>Confirme o contato por e-mail</h2></div><span class="time">10 min</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+  <div class="donebar">Prompt copiado</div>
   <div class="body">
-    <p>O Lovable tem conectores nativos. Conecte o Gmail ao projeto (Configurações › Conectores) e peça para o próprio sistema responder o lead na hora.</p>
-    <div class="prompt"><div class="pt"><span>Prompt para o Lovable</span><button class="copy">Copiar</button></div><pre>Quando o lead preencher o formulário, use o conector nativo do Lovable com o Gmail. Envie um e-mail confirmando o recebimento e informe que o time comercial entrará em contato o mais breve possível.</pre></div>
+    <p>Se sobrar tempo: o Lovable tem conectores nativos. Conecte o Gmail ao projeto (Configurações › Conectores) e peça para o próprio sistema responder o lead na hora.</p>
+    <div class="prompt"><div class="pt"><span>Prompt · Lovable</span><button class="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>Copiar</button></div>
+<pre>Quando o lead preencher o formulário, use o conector nativo do Lovable com o Gmail. Envie um e-mail confirmando o recebimento e informe que o time comercial entrará em contato o mais breve possível.</pre></div>
   </div>
-</section>
+</article>
 
-<section class="step" data-id="7">
-  <div class="head"><div class="num"><span>07</span></div><div class="ht"><small>IA no produto</small><h2>Use o Gemini para qualificar o lead</h2></div><div class="time">15 min</div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
-  <div class="donebar">✓ Prompt copiado</div>
-  <div class="body">
-    <p>Gere sua API key gratuita no Google AI Studio e conecte a IA ao projeto. Assim, cada lead chega ao CRM com um resumo organizado e um próximo passo sugerido.</p>
-    <div class="actions"><a class="btn link" href="https://aistudio.google.com/" target="_blank" rel="noopener">Abrir Google AI Studio ↗</a></div>
-    <div class="prompt"><div class="pt"><span>Prompt para o Lovable</span><button class="copy">Copiar</button></div><pre>Use minha API Key do Gemini. Quando o usuário preencher o formulário e o Autimize Chat criar o lead, salve também um resumo organizado com todas as informações do lead.</pre></div>
-    <div class="tip">A chave do Gemini também vai em <b>Secrets</b>, nunca no código da página.</div>
-  </div>
-</section>
-
-<div class="final"><h3>Da ideia à solução pronta.</h3><p>Uma landing page que capta, registra no CRM, responde por e-mail e qualifica com IA.</p></div>
 </main>
 
-<footer>Geovany Correia · Professor e fundador da Autimize<br><a href="https://instagram.com/eugeovanycorreia" target="_blank" rel="noopener">@eugeovanycorreia</a> · <a href="https://autimize.com.br" target="_blank" rel="noopener">autimize.com.br</a></footer>
-<div class="toast" id="toast">Prompt copiado ✓</div>
+<section class="final">
+  <h3>Da ideia à solução <em>funcionando.</em></h3>
+  <p>Uma landing page que capta, automatiza e registra cada lead no CRM.</p>
+</section>
+
+<footer>Geovany Correia · Fundador da Autimize<br><a href="https://www.instagram.com/eugeovanycorreia/" target="_blank" rel="noopener">@eugeovanycorreia</a> · <a href="https://autimize.com.br" target="_blank" rel="noopener">autimize.com.br</a></footer>
+</div>
+<div class="toast" id="toast">Prompt copiado</div>
 
 <script>
 (function(){
-  var KEY='gc-vibecoding-aula-v1';
+  var KEY='gc-ipog-vibe-2811';
   var steps=[].slice.call(document.querySelectorAll('.step'));
-  var state={};try{state=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
-  function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show')},1600)}
+  var st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
   function render(){
-    var n=0;steps.forEach(function(s){var d=!!state[s.dataset.id];s.classList.toggle('done',d);if(d)n++});
-    document.getElementById('ptxt').textContent=n+' de '+steps.length+' etapas';
-    document.getElementById('pfill').style.width=(n/steps.length*100)+'%';
+    var n=0;steps.forEach(function(s){var d=!!st[s.dataset.id];s.classList.toggle('done',d);if(d)n++;});
+    document.getElementById('pn').textContent=n;document.getElementById('pt').textContent=steps.length;
+    document.getElementById('pb').style.width=(n/steps.length*100)+'%';
   }
-  function openOnly(s){steps.forEach(function(x){x.classList.toggle('open',x===s)})}
+  function open(s,scroll){steps.forEach(function(x){x.classList.toggle('open',x===s)});if(s&&scroll)setTimeout(function(){s.scrollIntoView({behavior:'smooth',block:'start'})},80);}
   function complete(s){
-    state[s.dataset.id]=1;save();render();
-    setTimeout(function(){
-      s.classList.remove('open');
-      var next=steps.filter(function(x){return !state[x.dataset.id]})[0];
-      if(next){openOnly(next);setTimeout(function(){next.scrollIntoView({behavior:'smooth',block:'start'})},120)}
-    },650);
+    st[s.dataset.id]=1;save();render();
+    var i=steps.indexOf(s),nx=null;
+    for(var k=i+1;k<steps.length;k++){if(!st[steps[k].dataset.id]){nx=steps[k];break}}
+    setTimeout(function(){if(nx)open(nx,true);else{open(null);document.querySelector('.final').scrollIntoView({behavior:'smooth'})}},650);
+  }
+  function toast(){var t=document.getElementById('toast');t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},1600)}
+  function copyText(txt){
+    if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(txt);
+    return new Promise(function(res){var a=document.createElement('textarea');a.value=txt;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();a.setSelectionRange(0,99999);try{document.execCommand('copy')}catch(e){}document.body.removeChild(a);res();});
   }
   steps.forEach(function(s){
-    s.querySelector('.head').addEventListener('click',function(){s.classList.contains('open')?s.classList.remove('open'):openOnly(s)});
-    s.querySelectorAll('.copy').forEach(function(b){
-      b.addEventListener('click',function(ev){
-        ev.stopPropagation();
-        var txt=b.closest('.prompt').querySelector('pre').innerText;
-        function ok(){b.textContent='Copiado ✓';b.classList.add('ok');toast('Prompt copiado ✓ Cole na ferramenta');complete(s);setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},2500)}
-        if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(ok,fallback)}else fallback();
-        function fallback(){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);ok()}
+    s.querySelector('.head').addEventListener('click',function(){open(s.classList.contains('open')?null:s,false)});
+    var b=s.querySelector('[data-done]');if(b)b.addEventListener('click',function(){complete(s)});
+    [].forEach.call(s.querySelectorAll('.copy'),function(c){
+      var html=c.innerHTML;
+      c.addEventListener('click',function(e){e.stopPropagation();
+        copyText(c.closest('.prompt').querySelector('pre').innerText).then(function(){
+          c.classList.add('ok');c.innerHTML='Copiado ✓';toast();
+          setTimeout(function(){c.classList.remove('ok');c.innerHTML=html},1800);
+          if(!st[s.dataset.id])complete(s);
+        });
       });
     });
-    var d=s.querySelector('[data-done]');if(d)d.addEventListener('click',function(){complete(s)});
   });
-  document.getElementById('reset').addEventListener('click',function(){state={};save();render();openOnly(steps[0]);window.scrollTo({top:0,behavior:'smooth'})});
+  document.getElementById('reset').addEventListener('click',function(){st={};save();render();open(steps[0],true)});
   render();
-  var first=steps.filter(function(x){return !state[x.dataset.id]})[0]||steps[0];openOnly(first);
+  var first=steps.filter(function(s){return !st[s.dataset.id]})[0];open(first||null,false);
 })();
 </script>
 </body>
