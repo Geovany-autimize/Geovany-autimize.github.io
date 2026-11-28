@@ -11,10 +11,10 @@
 <style>
 :root{
   --bg:#06080b;--bg-deep:#030506;
-  --t1:#f0f2f6;--t2:rgba(240,242,246,.62);--t3:rgba(240,242,246,.36);
+  --t1:#f0f2f6;--t2:rgba(240,242,246,.62);--t3:rgba(240,242,246,.58);
   --b1:rgba(255,255,255,.07);--b2:rgba(255,255,255,.14);
   --s1:rgba(255,255,255,.04);--s2:rgba(255,255,255,.07);
-  --glass:rgba(14,19,24,.55);--glass-strong:rgba(18,23,30,.82);--glass-border:rgba(255,255,255,.14);--hi:rgba(255,255,255,.16);
+  --glass:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.025) 60%);--glass-strong:rgba(18,23,30,.82);--glass-border:rgba(255,255,255,.14);--hi:rgba(255,255,255,.16);
   --accent:#0045d6;--accent-soft:rgba(0,69,214,.14);
   --grad-a:#0952e7;--grad-b:#006fd6;--grad-c:#2583c5;
   --grad-brand:linear-gradient(120deg,#0952e7,#006fd6 45%,#2583c5);
@@ -26,7 +26,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--t1);font-family:var(--font-sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+body{margin:0;background:radial-gradient(700px 520px at 0% 0%,rgba(9,82,231,.38),transparent 70%),radial-gradient(640px 600px at 110% 38%,rgba(37,131,197,.26),transparent 70%),radial-gradient(700px 600px at -10% 75%,rgba(0,111,214,.22),transparent 70%),radial-gradient(600px 500px at 100% 100%,rgba(9,82,231,.25),transparent 70%),var(--bg);color:var(--t1);font-family:var(--font-sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
 .amb{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .amb i{position:absolute;border-radius:50%}
 .amb i:nth-child(1){top:-200px;left:-180px;width:560px;height:560px;filter:blur(120px);opacity:.5;background:radial-gradient(circle at 40% 40%,var(--grad-a),transparent 65%);animation:d1 24s ease-in-out infinite}
@@ -50,11 +50,11 @@ h1 em{font-family:var(--font-accent);font-style:italic;font-weight:400;letter-sp
 .pbox{display:flex;align-items:center;gap:14px;padding:12px 14px 12px 16px;border-radius:18px;background:var(--glass-strong);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border:1px solid var(--glass-border);box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 var(--hi)}
 .ptxt{font-family:var(--font-mono);font-size:12px;color:var(--t2);white-space:nowrap}
 .ptxt b{color:var(--t1);font-weight:500}
-.bar{flex:1;height:6px;border-radius:99px;background:var(--s2);overflow:hidden}
+.bar{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
 .bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--grad-brand);box-shadow:0 0 14px rgba(9,82,231,.7);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-.reset{font:500 12px var(--font-mono);color:var(--t3);background:none;border:1px solid var(--b1);border-radius:9px;padding:6px 9px;cursor:pointer}
+.reset{font:500 12px var(--font-mono);color:var(--t2);background:var(--s1);border:1px solid var(--b2);border-radius:9px;padding:6px 9px;cursor:pointer}
 .reset:hover{color:var(--t1);border-color:var(--b2)}
-.step{position:relative;margin-bottom:12px;border-radius:22px;background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border:1px solid var(--glass-border);box-shadow:inset 0 1px 0 var(--hi);overflow:hidden;transition:border-color .3s,box-shadow .3s,opacity .3s;scroll-margin-top:90px}
+.step{position:relative;margin-bottom:12px;border-radius:22px;background:var(--glass),rgba(12,17,24,.42);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border:1px solid var(--glass-border);box-shadow:inset 0 1px 0 var(--hi),inset 0 0 0 1px rgba(255,255,255,.02),0 10px 30px -12px rgba(0,0,0,.6);overflow:hidden;transition:border-color .3s,box-shadow .3s,opacity .3s;scroll-margin-top:90px}
 .step.open{border-color:rgba(37,131,197,.45);box-shadow:0 22px 60px -20px rgba(9,82,231,.45),inset 0 1px 0 var(--hi)}
 .step.done:not(.open){opacity:.72}
 .head{display:flex;align-items:center;gap:14px;padding:17px 18px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -68,7 +68,7 @@ h1 em{font-family:var(--font-accent);font-style:italic;font-weight:400;letter-sp
 .ht small{display:block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);margin-bottom:3px}
 .step.done .ht small{color:#8fb0ff}
 .ht h2{margin:0;font-family:var(--font-display);font-weight:600;font-size:17.5px;letter-spacing:-.02em;line-height:1.25}
-.time{flex:none;font-family:var(--font-mono);font-size:11.5px;color:var(--t3)}
+.time{flex:none;align-self:center;font-family:var(--font-mono);font-size:11.5px;color:var(--t3)}
 .chev{flex:none;width:18px;height:18px;color:var(--t3);transition:transform .3s}
 .step.open .chev{transform:rotate(180deg)}
 .body{display:none;padding:0 18px 20px}
@@ -81,7 +81,9 @@ h1 em{font-family:var(--font-accent);font-style:italic;font-weight:400;letter-sp
 .body li{margin-bottom:6px}
 .note{border-radius:14px;padding:12px 14px;margin:12px 0;font-size:14.5px;color:var(--t2);background:var(--s1);border:1px solid var(--b1)}
 .note b{color:var(--t1);font-weight:600}
-.note.warn{background:var(--warn-bg);border-color:rgba(240,180,41,.28);color:rgba(255,236,190,.86)}
+.note.warn{background:linear-gradient(180deg,rgba(9,82,231,.16),rgba(9,82,231,.06));border-color:rgba(59,116,240,.42);color:var(--t2)}
+.note ol{margin:6px 0 6px;padding-left:20px}.note li{font-size:14.5px;margin-bottom:4px}
+.note .rule{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:999px;background:rgba(9,82,231,.28);color:var(--t1);font-weight:600;font-size:13px}
 .prompt{margin:14px 0 4px;border-radius:16px;overflow:hidden;background:rgba(3,5,6,.72);border:1px solid var(--b2)}
 .pt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 9px 9px 14px;border-bottom:1px solid var(--b1)}
 .pt span{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--t3)}
@@ -140,9 +142,9 @@ footer a{color:var(--t2);text-decoration:none}
   <div class="donebar">Etapa concluída</div>
   <div class="body">
     <p>O Lovable é uma plataforma de desenvolvimento com IA para criar aplicações, ferramentas internas e páginas web conversando em linguagem natural. O plano gratuito basta para a aula.</p>
-    <div class="actions"><a class="btn" href="https://lovable.dev/invite/KC4FYUU" target="_blank" rel="noopener">Abrir convite do Lovable ↗</a></div>
-    <div class="note warn"><b>Critério de segurança antes de criar.</b><br>1. Vai processar dados de clientes? Se sim, evite ferramentas públicas e valide com tecnologia ou segurança da informação.<br>2. Onde vai rodar? Local reduz exposição; servidor externo exige mais atenção.<br>3. Quem vai usar? Uso pessoal tem risco diferente de uma ferramenta para a equipe ou para clientes.<br>Na aula, use só dados fictícios.</div>
-    <div class="actions"><button class="btn next" type="button" data-done>Conta criada, próxima etapa →</button></div>
+    <div class="actions"><a class="btn" href="https://lovable.dev/invite/KC4FYUU" target="_blank" rel="noopener">Abrir convite do Lovable&nbsp;↗</a></div>
+    <div class="note warn"><b>Critério de segurança antes de criar</b><ol><li><b>Vai processar dados de clientes?</b> Se sim, evite ferramentas públicas e valide com tecnologia ou segurança da informação.</li><li><b>Onde vai rodar?</b> Local reduz exposição; servidor externo exige mais atenção.</li><li><b>Quem vai usar?</b> Uso pessoal tem risco diferente de uma ferramenta para a equipe ou para clientes.</li></ol><span class="rule">Na aula, use só dados fictícios</span></div>
+    <div class="actions"><button class="btn next" type="button" data-done>Conta criada, próxima etapa&nbsp;→</button></div>
   </div>
 </article>
 
@@ -224,7 +226,7 @@ Requisitos:
   <div class="body">
     <p>API é a ponte entre sistemas. Pense num garçom: o cliente (sua landing page) faz o pedido, a API leva até a cozinha (o servidor) e volta com a resposta. Aqui, cada lead da LP vira <strong>empresa, pessoa e negociação</strong> no CRM do Autimize Chat.</p>
     <div class="note warn">Você vai precisar da API key do Autimize Chat. O Lovable pede a chave pelo recurso seguro de <b>Secrets</b>: nunca cole a chave direto no chat do Lovable.</div>
-    <div class="actions"><a class="btn" href="https://chat.autimize.com.br/docs" target="_blank" rel="noopener">Documentação da API ↗</a></div>
+    <div class="actions"><a class="btn" href="https://chat.autimize.com.br/docs" target="_blank" rel="noopener">Documentação da API&nbsp;↗</a></div>
     <div class="prompt"><div class="pt"><span>Prompt · Lovable</span><button class="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>Copiar</button></div>
 <pre>Atualize a landing page para integrar o formulário ao CRM2 do Autimize Chat.
 
